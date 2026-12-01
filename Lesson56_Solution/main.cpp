@@ -1,7 +1,9 @@
 #include "util.h"
+#include "logic.h"
 
 int main() {
 	int size;
+
 
 	do {
 		system("cls");
@@ -13,9 +15,14 @@ int main() {
 
 	init_array(array, size, -50, 50);
 
-	print("array: " + convert(array, size));
+	print("Before array: \n" + convert(array, size));
+
+	sort_bubble(array, size);
+
+	print("\nAfter array: \n" + convert(array, size));
 
 	free_array(array);
 
 	return 0;
 }
+
