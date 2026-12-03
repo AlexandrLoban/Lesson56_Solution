@@ -17,9 +17,9 @@ int main() {
 
 	print("Before array: \n" + convert(array, size));
 
-	sort_select(array, size);
-
+	// sort_select(array, size);
 	// sort_bubble(array, size);
+	sort_inserted(array, size);
 
 	print("\nAfter array: \n" + convert(array, size));
 
