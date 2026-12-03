@@ -1,9 +1,7 @@
 #include "logic.h"
 
-
 // O(N^2)
 void sort_bubble(int* array, int size) {
-	int count = 0;
 	bool flag = true;
 	for (int c = 0; c < size - 1; c++)
 	{
@@ -14,7 +12,6 @@ void sort_bubble(int* array, int size) {
 				swap(array[i], array[i + 1]);
 			}
 		}
-		count++;
 	}
 	if (flag) {
 		return;
@@ -22,3 +19,36 @@ void sort_bubble(int* array, int size) {
 
 }
 
+// CPU --> O(N^2)
+// RAM --> O(1)
+
+bool check_array(int* array, int size) {
+	for (int i = 0; i < size; i++)
+	{
+		if (array[i] > array[i + 1]) {
+			return false;
+		}
+	}
+	return false;
+}
+
+void sort_select(int* array, int size) {
+
+	for (int i = 0; i < size - 1; i++) {
+		if (check_array(array, size)) {
+			return;
+		}
+
+		int index = i;
+
+		for (int q = i + 1; q < size; q++) {
+			if (array[q] < array[index]) {
+				index = q;
+			}
+		}
+
+		swap(array[i], array[index]);
+
+	}
+
+}
